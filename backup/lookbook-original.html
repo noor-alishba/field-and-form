@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIELD &amp; FORM | Work &rsquo;26 Men</title>
+<meta name="description" content="FIELD &amp; FORM Work &rsquo;26: six canvas workwear looks for men. Pick a look to see every piece in it.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@200..800&display=swap">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --sand:#CAC2B6; --panel:#E4E1E2; --pack:#D2CFCC; --ink:#2E3754; --brick:#874839;
+  --pill:#252934; --btn:#E7E4E4;
+  --serif:"Instrument Serif", serif;
+  --sans:"Manrope", system-ui, sans-serif;
+
+  /* Wide layout (default) */
+  --u:min(calc(100vw / 1440), calc(100dvh / 900));
+  --panelW:max(250px, calc(340 * var(--u)));
+  --pad:max(16px, calc(25 * var(--u)));
+  --hdrH:max(52px, calc(92 * var(--u)));
+  --hdrPl:max(16px, calc(35 * var(--u)));
+  --hdrPr:calc(22 * var(--u));
+  --wmF:max(16px, calc(25 * var(--u)));
+  --toolS:max(36px, calc(44 * var(--u)));
+  --iconS:max(19px, calc(24 * var(--u)));
+  --introL:max(16px, calc(35 * var(--u)));
+  --introT:max(50px, calc(100 * var(--u)));
+  --h1F:max(34px, calc(95 * var(--u)));
+  --subF:max(12px, calc(22 * var(--u)));
+  --pt:max(18px, calc(44 * var(--u)));
+  --pb:max(20px, calc(30 * var(--u)));
+  --headH:max(34px, calc(52 * var(--u)));
+  --headMb:calc(11 * var(--u));
+  --h2F:max(25px, calc(42 * var(--u)));
+  --countF:max(11px, calc(13 * var(--u)));
+  --cardGap:calc(30 * var(--u));
+  --packH:max(190px, calc(443 * var(--u)));
+  --packR:max(10px, calc(14 * var(--u)));
+  --plusS:max(28px, calc(38 * var(--u)));
+  --plusIn:max(8px, calc(11 * var(--u)));
+  --tpt:max(9px, calc(15 * var(--u)));
+  --nameF:max(13px, calc(17 * var(--u)));
+  --descF:max(11px, calc(13.5 * var(--u)));
+  --descMt:max(2px, calc(4 * var(--u)));
+  --priceF:max(12px, calc(16 * var(--u)));
+  --priceMt:max(5px, calc(11 * var(--u)));
+  --pillF:max(11px, calc(13 * var(--u)));
+  --pillH:max(22px, calc(28 * var(--u)));
+  --pillP:max(9px, calc(14 * var(--u)));
+  --imgCol:100%; --tpr:1px; --tpl:1px;
+}
+
+/* Short landscape */
+@media (min-aspect-ratio: 115/100) and (max-height: 500px) and (min-width: 541px){
+  :root{
+    --panelW:clamp(196px, 32vw, 300px);
+    --pad:14px; --hdrH:48px; --hdrPl:16px; --hdrPr:8px;
+    --introL:16px; --introT:44px; --h1F:max(30px, 9.2vh);
+    --pt:12px; --headH:auto; --headMb:8px; --h2F:24px;
+    --cardGap:16px; --packH:max(150px, 46vh);
+  }
+}
+
+/* Stacked */
+@media (max-aspect-ratio: 115/100), (max-width: 540px){
+  :root{
+    --u:min(calc(100vw / 760), calc(100dvh / 1100));
+    --pad:max(16px, 3.5vw);
+    --hdrH:max(54px, calc(82 * var(--u)));
+    --hdrPl:var(--pad); --hdrPr:calc(var(--pad) - 8px);
+    --wmF:max(17px, calc(26 * var(--u)));
+    --introL:var(--pad); --introT:max(52px, calc(82 * var(--u)));
+    --h1F:max(40px, calc(78 * var(--u))); --subF:max(12px, calc(20 * var(--u)));
+    --pt:max(12px, calc(20 * var(--u))); --headH:auto; --headMb:max(10px, calc(14 * var(--u)));
+    --h2F:max(25px, calc(38 * var(--u))); --cardGap:10px;
+    --packH:max(92px, calc(150 * var(--u))); --imgCol:max(92px, calc(150 * var(--u)));
+    --plusS:max(32px, calc(42 * var(--u)));
+    --tpr:max(42px, calc(56 * var(--u))); --tpl:max(12px, calc(18 * var(--u)));
+    --nameF:max(14px, calc(19 * var(--u))); --descF:max(11.5px, calc(15 * var(--u)));
+    --priceF:max(13px, calc(17 * var(--u)));
+  }
+}
+@media (max-aspect-ratio: 115/100) and (min-width: 720px){
+  :root{
+    --imgCol:max(80px, calc(104 * var(--u))); --packH:max(100px, calc(134 * var(--u)));
+    --plusS:max(30px, calc(36 * var(--u)));
+    --tpr:max(36px, calc(44 * var(--u))); --tpl:max(10px, calc(14 * var(--u)));
+    --nameF:max(13px, calc(17 * var(--u))); --descF:max(11px, calc(13.5 * var(--u)));
+  }
+}
+
+/* ---------- Global ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--sand);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- App grid ---------- */
+.app{position:fixed;inset:0;display:grid;grid-template-columns:var(--panelW) minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"panel stage"}
+@media (max-aspect-ratio: 115/100), (max-width: 540px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58fr) minmax(0,42fr);grid-template-areas:"stage" "panel"}
+}
+
+/* ---------- Stage ---------- */
+.stage{grid-area:stage;position:relative;overflow:hidden;isolation:isolate;background:var(--sand);cursor:grab;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.stage.grabbing,.stage.grabbing *{cursor:grabbing !important}
+.plate{position:absolute;inset:-32px;z-index:0;background:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_d2b0109f-45f7-4474-b910-f7523683299e.png&w=1920&q=85") center/cover no-repeat;filter:blur(14px);pointer-events:none}
+
+.hdr{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;height:var(--hdrH);padding:0 var(--hdrPr) 0 var(--hdrPl);pointer-events:none}
+.wordmark{display:inline-block;font-weight:700;font-size:var(--wmF);letter-spacing:.19em;line-height:1;white-space:nowrap}
+.tools{display:flex;gap:calc(5 * var(--u));pointer-events:auto}
+.tool{position:relative;width:var(--toolS);height:var(--toolS);display:grid;place-items:center;transition:opacity .2s}
+.tool:hover{opacity:.7}
+.tool svg{width:var(--iconS);height:var(--iconS);fill:none;stroke:currentColor;stroke-width:1.6}
+.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--brick);color:#fff;font:700 11px/18px var(--sans);text-align:center}
+.badge[hidden]{display:none}
+
+.intro{position:absolute;left:var(--introL);top:var(--introT);z-index:1;pointer-events:none}
+.line{display:block;overflow:hidden;padding:0 .04em .03em 0}
+.rise{display:inline-block}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:var(--h1F);line-height:1.05;letter-spacing:-.037em;word-spacing:.035em;white-space:nowrap}
+.intro h1 em{font-style:italic}
+.intro .sub{font-weight:400;font-size:var(--subF);line-height:1.35;margin-top:calc(-7 * var(--u));white-space:nowrap}
+
+.looks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.look{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;visibility:hidden}
+.ready .look{visibility:visible}
+.look canvas{display:block;position:relative;width:100%;height:100%}
+.shadow{position:absolute;bottom:0;height:9%;transform:translateY(50%);background:radial-gradient(closest-side,rgba(67,55,42,.34),rgba(67,55,42,.14) 48%,transparent)}
+
+.slot{position:absolute;left:0;top:0;z-index:20;cursor:pointer}
+.slot:focus-visible{outline-offset:-3px;border-radius:12px}
+
+.pill{position:absolute;left:0;top:0;z-index:25;pointer-events:none;background:var(--pill);color:#fff;font:600 var(--pillF)/var(--pillH) var(--sans);height:var(--pillH);padding:0 var(--pillP);border-radius:999px;white-space:nowrap;opacity:0;transform-origin:50% 100%}
+
+/* ---------- Panel ---------- */
+.panel{grid-area:panel;position:relative;background:var(--panel);min-height:0}
+.scroller{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller:focus-visible{outline-offset:-2px}
+.inner{padding:var(--pt) calc(var(--pad) - 1px) var(--pb) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;height:var(--headH);margin-bottom:var(--headMb)}
+.head h2{font-family:var(--serif);font-weight:400;font-size:var(--h2F);line-height:1.15;white-space:nowrap}
+.count{display:inline-block;font-size:var(--countF);letter-spacing:.14em;white-space:nowrap}
+
+.cards{list-style:none;padding:0;display:flex;flex-direction:column;gap:var(--cardGap);transition:none}
+.card{position:relative}
+.pack{position:relative;height:var(--packH);background:var(--pack);border-radius:var(--packR);overflow:hidden}
+.pack-area{position:absolute;inset:0}
+.pack-img{position:absolute;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103837_02085cf8-5983-4df4-b754-7ed73f211852.png&w=2000&q=85");background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
+  mask-composite:intersect;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pack-img{transform:scale(1.035)}
+.plus{position:absolute;right:var(--plusIn);top:calc(var(--packH) - var(--plusS) - var(--plusIn));width:var(--plusS);height:var(--plusS);border-radius:50%;background:var(--btn);display:grid;place-items:center;transition:background-color .2s,scale .15s}
+.plus:hover{background:#fff}
+.plus:active{scale:.9}
+.plus svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.3;fill:none}
+.text{padding:var(--tpt) 1px 0}
+.pname{font-size:var(--nameF);font-weight:700;line-height:1.35}
+.pdesc{font-size:var(--descF);font-weight:400;line-height:1.4;margin-top:var(--descMt)}
+.price{font-size:var(--priceF);font-weight:700;line-height:1.3;margin-top:var(--priceMt)}
+
+@media (max-aspect-ratio: 115/100), (max-width: 540px){
+  .card{display:flex;align-items:center}
+  .pack{flex:0 0 var(--imgCol);width:var(--imgCol)}
+  .pack-area{position:relative;height:100%}
+  .plus{top:50%;right:0;transform:translateY(-50%);background:var(--pack)}
+  .text{flex:1;min-width:0;padding:0 var(--tpr) 0 var(--tpl)}
+}
+@media (max-aspect-ratio: 115/100) and (min-width: 720px){
+  .cards{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:16px}
+}
+
+.sb{position:absolute;top:0;right:0;bottom:0;width:12px;z-index:3;touch-action:none}
+.sb.off{display:none}
+.thumb{position:absolute;top:0;right:0;width:5px;background:var(--brick)}
+
+/* ---------- Entrance ---------- */
+.preload .wordmark,.preload .rise,.preload .count{opacity:0}
+</style>
+</head>
+<body class="preload">
+<main class="app">
+  <section class="stage" id="stage" aria-label="Work &rsquo;26 looks">
+    <div class="plate"></div>
+    <header class="hdr">
+      <span class="wordmark" id="wordmark">FIELD &amp; FORM</span>
+      <div class="tools">
+        <button class="tool" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </button>
+        <button class="tool" type="button" id="bag" aria-label="Bag, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round"><path d="M4.5 7.5H19.5L20.8 22.5H3.2Z"/><path d="M8 10V5.8A4 4 0 0 1 16 5.8V10"/></svg>
+          <span class="badge" id="badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+    <div class="intro" id="intro">
+      <h1><span class="line"><span class="rise" id="h1rise">Work <em>&rsquo;26</em> Men</span></span></h1>
+      <p class="sub"><span class="line"><span class="rise" id="subrise">Six looks, made for the job</span></span></p>
+    </div>
+    <div class="looks" id="looks" aria-hidden="true"></div>
+    <div id="slots"></div>
+    <div class="pill" id="pill" aria-hidden="true"></div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="The full kit">
+    <div class="scroller" id="scroller" tabindex="0">
+      <div class="inner">
+        <div class="head">
+          <h2><span class="line"><span class="rise" id="h2rise">The full kit</span></span></h2>
+          <span class="count" id="count">4 PIECES</span>
+        </div>
+        <ul class="cards" id="cards"></ul>
+      </div>
+    </div>
+    <div class="sb" id="sb"><div class="thumb" id="thumb"></div></div>
+  </aside>
+
+  <div class="vh" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================= Data ================= */
+  const SHEET_URL = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261122_103836_0757222f-18b8-4b37-a307-4c9e9aa92f0b.png&w=3504&q=85';
+
+  const LOOKS = [
+    { name: 'Dock Walker', crop: [264, 48, 588, 1064], sc: .5, sw: 1.2, patches: [],
+      pieces: ['Harbour Duck Jacket', 'Double-Knee Pant', 'Heavy Crew Tee', 'Foreman Lace Boot'] },
+    { name: 'Brick Shift', crop: [1556, 60, 372, 1048], sc: .49, sw: 1.35,
+      patches: [[[1608,645],[1615,645],[1616,663],[1618,672],[1611,670],[1606,660]]],
+      pieces: ['Kiln Chore Jacket', 'Plaster Canvas Pant', 'Kiln Watch Cap'] },
+    { name: 'Quarry Hand', crop: [2696, 60, 388, 1056], sc: .5, sw: 1.1, patches: [],
+      pieces: ['Quarry Overshirt', 'Yard Work Pant', 'Night Shift Tee', 'Dock Watch Cap'] },
+    { name: 'Night Rig', crop: [384, 1204, 336, 1052], sc: .5, sw: 1.15,
+      patches: [
+        [[470,1480],[491,1469],[500,1469],[512,1491],[515,1520],[505,1526],[494,1514],[481,1499]],
+        [[489,1569],[500,1574],[512,1589],[508,1590],[499,1582]]
+      ],
+      pieces: ['Rigger Bib Overall', 'Long Shift Crew', 'Foreman Lace Boot'] },
+    { name: 'Plaster Run', crop: [1500, 1204, 416, 1044], sc: .55, sw: 1.15, patches: [],
+      pieces: ['Plaster Zip Jacket', 'Timber Crew Tee', 'Carpenter Pant', 'Kiln Tool Tote'] },
+    { name: 'Kiln Break', crop: [2688, 1200, 388, 1044], sc: .58, sw: 1.2, patches: [],
+      pieces: ['Brickyard Overshirt', 'Gravel Crew Tee', 'Siteline Cap'] }
+  ];
+
+  const PRODUCTS = {
+    'Harbour Duck Jacket': ['Dense cotton duck, built to last.', 165, [56, 100, 536, 488]],
+    'Double-Knee Pant':    ['Reinforced knees, roomy straight leg.', 128, [776, 68, 312, 556]],
+    'Heavy Crew Tee':      ['Thick ecru jersey with a tight collar.', 48, [1324, 108, 512, 484]],
+    'Foreman Lace Boot':   ['Full-grain leather on a welted sole.', 240, [2028, 212, 396, 352]],
+    'Kiln Chore Jacket':   ['Brick canvas with three patch pockets.', 172, [2608, 96, 532, 492]],
+    'Plaster Canvas Pant': ['Undyed canvas, cut wide and straight.', 118, [164, 700, 320, 580]],
+    'Kiln Watch Cap':      ['Ribbed merino with a deep turn-up.', 42, [744, 796, 384, 360]],
+    'Quarry Overshirt':    ['Washed sand twill, worn open or shut.', 154, [1324, 712, 520, 516]],
+    'Yard Work Pant':      ['Navy twill with a hammer-ready seat.', 112, [2072, 708, 324, 572]],
+    'Dock Watch Cap':      ['Close-knit wool for early starts.', 42, [2672, 796, 384, 360]],
+    'Night Shift Tee':     ['Midnight jersey, soft from day one.', 48, [80, 1384, 492, 472]],
+    'Rigger Bib Overall':  ['Navy duck with brass side buttons.', 186, [804, 1284, 264, 636]],
+    'Long Shift Crew':     ['Long-sleeve jersey with ribbed cuffs.', 64, [1340, 1364, 476, 496]],
+    'Plaster Zip Jacket':  ['Light canvas, full zip, two pockets.', 158, [1964, 1368, 540, 496]],
+    'Timber Crew Tee':     ['Earth-brown cotton in a boxy cut.', 48, [2628, 1380, 488, 468]],
+    'Kiln Tool Tote':      ['Waxed canvas with six outer pockets.', 78, [128, 1960, 380, 496]],
+    'Brickyard Overshirt': ['Brushed cotton, heavy as a jacket.', 138, [684, 1964, 504, 508]],
+    'Gravel Crew Tee':     ['Sand jersey that hides the dust.', 48, [1336, 1984, 488, 460]],
+    'Siteline Cap':        ['Six-panel twill with a curved brim.', 38, [2032, 2056, 400, 356]],
+    'Carpenter Pant':      ['Khaki drill with a side tool loop.', 124, [2712, 1936, 300, 556]]
+  };
+
+  // x (wide/short), x (stacked), foot rise, scale, opacity
+  const SLOTS = [
+    [.818, .8,   0,    1,    1],
+    [.586, .555, .061, .8,   1],
+    [.368, .363, .095, .64,  .97],
+    [.18,  .205, .11,  .55,  .82],
+    [.027, .068, .142, .436, .5],
+    [-.13, -.13, .16,  .38,  0]
+  ];
+  const N = 6;
+
+  /* ================= Helpers ================= */
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mod = (n, m) => ((n % m) + m) % m;
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const halfSine = (t) => (t <= 0 || t >= 1) ? 0 : Math.sin(Math.PI * t);
+
+  function cubicBezier(x1, y1, x2, y2) {
+    const bx = (u) => 3 * u * (1 - u) * (1 - u) * x1 + 3 * u * u * (1 - u) * x2 + u * u * u;
+    const by = (u) => 3 * u * (1 - u) * (1 - u) * y1 + 3 * u * u * (1 - u) * y2 + u * u * u;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let lo = 0, hi = 1, u = t;
+      for (let i = 0; i < 22; i++) {
+        u = (lo + hi) / 2;
+        if (bx(u) < t) lo = u; else hi = u;
+      }
+      return by((lo + hi) / 2);
+    };
+  }
+  const GLIDE = cubicBezier(.75, 0, .3, .95);
+
+  /* ================= Elements ================= */
+  const stage = $('stage'), intro = $('intro'), looksEl = $('looks'), slotsEl = $('slots'), pill = $('pill');
+  const panel = $('panel'), scroller = $('scroller'), cards = $('cards'), countEl = $('count');
+  const sb = $('sb'), thumb = $('thumb'), bagBtn = $('bag'), badge = $('badge'), live = $('live');
+
+  const mqStacked = matchMedia('(max-aspect-ratio: 115/100), (max-width: 540px)');
+  const mqShort = matchMedia('(min-aspect-ratio: 115/100) and (max-height: 500px) and (min-width: 541px)');
+  const mqReduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = mqReduced.matches;
+  mqReduced.addEventListener && mqReduced.addEventListener('change', (e) => { reduced = e.matches; });
+
+  /* ================= State ================= */
+  const G = { layout: 'wide', W: 1, H: 1, S: 100, floor: 100 };
+  let sheet = null, ready = false;
+  let front = 0;                 // index of the look in slot 0
+  let mode = 'rest';             // 'rest' | 'timed' | 'scroll'
+  let tm = null;                 // timed move
+  let tk = null;                 // takeover blend
+  let P = 0, V = 0, target = 0, shownP = 0, shownLock = false;
+  let wheelDir = 0, snapTimer = 0, snapPending = false;
+  let pressed = false, dragging = false, drag = null, swallow = false, swallowTimer = 0;
+  let speedNow = 0;
+  let hoverSlot = null, pillLook = -1, pillOp = 0, pillW = 0;
+  let nextAuto = Infinity, overPanel = false, lastPanelTouch = -1e9;
+  let bagCount = 0;
+  let panelTarget = null, panelPos = 0;
+  let swapPending = false;
+  const R = [];                  // rendered state per look
+
+  const slotOf = (i) => mod(i - front, N);
+  const lookAt = (s) => mod(front + s, N);
+  const slotX = (s) => SLOTS[s][G.layout === 'stacked' ? 1 : 0];
+  const slotState = (s) => ({ x: slotX(s), rise: SLOTS[s][2], scale: SLOTS[s][3], op: SLOTS[s][4], blur: 0 });
+
+  /* ================= Build DOM ================= */
+  LOOKS.forEach((L, i) => {
+    const el = document.createElement('div');
+    el.className = 'look';
+    const sh = document.createElement('div');
+    sh.className = 'shadow';
+    sh.style.width = (L.sw * 100) + '%';
+    sh.style.left = ((L.sc - L.sw / 2) * 100) + '%';
+    const cv = document.createElement('canvas');
+    el.append(sh, cv);
+    looksEl.appendChild(el);
+    Object.assign(L, { el, canvas: cv, bs: -1, nh: 0, nw: 0, tr: '', opS: '', fS: '', zS: '', px: { left: 0, top: 0 } });
+    R[i] = slotState(i);
+  });
+
+  const slotBtns = [];
+  for (let s = 0; s < 5; s++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slot';
+    b.addEventListener('click', () => advance(s, true));
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hoverSlot = s; });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && hoverSlot === s) hoverSlot = null; });
+    b.addEventListener('focus', () => { try { if (b.matches(':focus-visible')) hoverSlot = s; } catch (_) {} });
+    b.addEventListener('blur', () => { if (hoverSlot === s) hoverSlot = null; });
+    slotsEl.appendChild(b);
+    slotBtns.push(b);
+  }
+
+  function updateLabels() {
+    slotBtns.forEach((b, s) => {
+      const name = LOOKS[lookAt(s)].name;
+      b.setAttribute('aria-label', s === 0 ? `${name}, current look` : `Show the ${name} look`);
+    });
+  }
+
+  /* ================= Panel ================= */
+  function renderPanel() {
+    const L = LOOKS[front];
+    const frag = document.createDocumentFragment();
+    L.pieces.forEach((name) => {
+      const [desc, price] = PRODUCTS[name];
+      const li = document.createElement('li');
+      li.className = 'card';
+      li.innerHTML =
+        `<div class="pack"><div class="pack-area"><div class="pack-img"></div></div></div>` +
+        `<button class="plus" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg></button>` +
+        `<div class="text"><h3 class="pname"></h3><p class="pdesc"></p><p class="price"></p></div>`;
+      li.querySelector('.pack-img').dataset.p = name;
+      li.querySelector('.pname').textContent = name;
+      li.querySelector('.pdesc').textContent = desc;
+      li.querySelector('.price').textContent = '$' + price;
+      const plus = li.querySelector('.plus');
+      plus.setAttribute('aria-label', `Add ${name} to bag`);
+      plus.addEventListener('click', addToBag);
+      frag.appendChild(li);
+    });
+    cards.replaceChildren(frag);
+    countEl.textContent = `${L.pieces.length} PIECES`;
+    scroller.scrollTop = 0;
+    panelTarget = null;
+    fitPacks();
+    updateThumb();
+  }
+
+  function swapPanel() {
+    if (reduced) { renderPanel(); return; }
+    cards.style.opacity = '0';
+    if (swapPending) return;
+    swapPending = true;
+    setTimeout(() => {
+      swapPending = false;
+      renderPanel();
+      cards.style.opacity = '';
+      if (cards.animate) cards.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 30 });
+    }, 40);
+  }
+
+  function fitPacks() {
+    cards.querySelectorAll('.pack-img').forEach((el) => {
+      const area = el.parentElement;
+      const aw = area.clientWidth, ah = area.clientHeight;
+      if (!aw || !ah) return;
+      const [x, y, w, h] = PRODUCTS[el.dataset.p][2];
+      const ex = x - .045 * w, ey = y - .035 * h, ew = 1.09 * w, eh = 1.07 * h;
+      const k = Math.min(aw * .8 / Math.max(w, 470), ah * .8 / Math.max(h, 540));
+      el.style.width = (ew * k) + 'px';
+      el.style.height = (eh * k) + 'px';
+      el.style.left = ((aw - ew * k) / 2) + 'px';
+      el.style.top = ((ah - eh * k) / 2) + 'px';
+      el.style.backgroundSize = `${3200 * k}px ${2560 * k}px`;
+      el.style.backgroundPosition = `${-ex * k}px ${-ey * k}px`;
+    });
+  }
+
+  function addToBag() {
+    bagCount++;
+    badge.textContent = bagCount;
+    badge.hidden = false;
+    bagBtn.setAttribute('aria-label', `Bag, ${bagCount} ${bagCount === 1 ? 'item' : 'items'}`);
+    restartAuto();
+  }
+
+  function announce() {
+    const L = LOOKS[front];
+    live.textContent = `${L.name}, ${L.pieces.length} pieces`;
+  }
+
+  /* ---- custom scrollbar ---- */
+  function updateThumb() {
+    const vh = scroller.clientHeight, ch = scroller.scrollHeight;
+    if (ch <= vh + 1) { sb.classList.add('off'); return; }
+    sb.classList.remove('off');
+    const th = Math.max(28, vh * vh / ch);
+    const top = (vh - th) * scroller.scrollTop / (ch - vh);
+    thumb.style.height = th + 'px';
+    thumb.style.transform = `translateY(${top}px)`;
+  }
+  let tdrag = null;
+  sb.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    sb.setPointerCapture(e.pointerId);
+    tdrag = { id: e.pointerId, y: e.clientY, s: scroller.scrollTop };
+    panelTarget = null;
+  });
+  sb.addEventListener('pointermove', (e) => {
+    if (!tdrag || e.pointerId !== tdrag.id) return;
+    scroller.scrollTop = tdrag.s + (e.clientY - tdrag.y) * scroller.scrollHeight / scroller.clientHeight;
+  });
+  const endT = (e) => { if (tdrag && e.pointerId === tdrag.id) tdrag = null; };
+  sb.addEventListener('pointerup', endT);
+  sb.addEventListener('pointercancel', endT);
+
+  /* ---- smooth panel wheel ---- */
+  panel.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || reduced) return;
+    e.preventDefault();
+    let d = e.deltaY;
+    if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= scroller.clientHeight;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    if (panelTarget === null) { panelTarget = scroller.scrollTop; panelPos = scroller.scrollTop; }
+    panelTarget = clamp(panelTarget + d, 0, Math.max(0, max));
+  }, { passive: false });
+  scroller.addEventListener('keydown', () => { panelTarget = null; });
+  scroller.addEventListener('scroll', () => { updateThumb(); restartAuto(); }, { passive: true });
+
+  panel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') overPanel = true; });
+  panel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { overPanel = false; restartAuto(); } });
+  ['touchstart', 'touchmove', 'touchend'].forEach((t) => panel.addEventListener(t, () => {
+    lastPanelTouch = performance.now();
+    if (t === 'touchstart') panelTarget = null;
+  }, { passive: true }));
+  document.addEventListener('visibilitychange', restartAuto);
+
+  /* ================= Geometry ================= */
+  function layout() {
+    G.layout = mqStacked.matches ? 'stacked' : (mqShort.matches ? 'short' : 'wide');
+    const W = G.W = stage.clientWidth || 1;
+    const H = G.H = stage.clientHeight || 1;
+    const titleBottom = intro.offsetTop + intro.offsetHeight;
+    const introRight = intro.offsetLeft + intro.offsetWidth;
+    const pillH = pill.offsetHeight || 22;
+    let S, floor;
+    if (G.layout === 'wide') {
+      S = Math.min(H * .658, W * .54);
+      floor = H * .838 - .3 * (H * .658 - S);
+    } else if (G.layout === 'short') {
+      floor = H - 18;
+      S = Math.min((floor - 76) / 1.035, W * .56);
+    } else {
+      floor = H - Math.max(14, H * .045);
+      S = Math.min((floor - titleBottom - 28) / 1.015, W * .68);
+    }
+    if (G.layout !== 'stacked') {
+      for (let s = 1; s <= 4; s++) {
+        const [, , rise, scale] = SLOTS[s];
+        if (slotX(s) * W - S * scale * .22 <= introRight) {
+          S = Math.min(S, (floor - titleBottom - 8 - pillH) / (scale * 1.09 + rise));
+        }
+      }
+    }
+    G.S = Math.max(80, S);
+    G.floor = floor;
+
+    LOOKS.forEach((L) => {
+      const [, , cw, ch] = L.crop;
+      L.nh = G.S * ch / 1064;
+      L.nw = L.nh * cw / ch;
+      L.el.style.width = L.nw + 'px';
+      L.el.style.height = L.nh + 'px';
+      L.tr = '';
+      paint(L);
+    });
+
+    // invisible slot buttons
+    for (let s = 0; s < 5; s++) {
+      const [, , rise, scale] = SLOTS[s];
+      const right = s === 0 ? W : (slotX(s - 1) + slotX(s)) / 2 * W;
+      const left = s === 4 ? 0 : (slotX(s) + slotX(s + 1)) / 2 * W;
+      const bottom = G.floor - rise * G.S + 8;
+      const top = Math.max(52, bottom - scale * G.S * 1.16 - 8);
+      const b = slotBtns[s].style;
+      b.left = left + 'px'; b.width = Math.max(0, right - left) + 'px';
+      b.top = top + 'px'; b.height = Math.max(0, bottom - top) + 'px';
+    }
+    pillW = pill.offsetWidth;
+    renderFrame(performance.now(), 0);
+  }
+
+  function paint(L) {
+    if (!sheet) return;
+    const [cx, cy, cw, ch] = L.crop;
+    const bs = Math.min(1, L.nh * Math.min(window.devicePixelRatio || 1, 2) / ch);
+    if (Math.abs(bs - L.bs) < 1e-4) return;
+    L.bs = bs;
+    const c = L.canvas;
+    c.width = Math.max(1, Math.round(cw * bs));
+    c.height = Math.max(1, Math.round(ch * bs));
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'high';
+    x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(sheet, cx, cy, cw, ch, 0, 0, c.width, c.height);
+    if (L.patches.length) {
+      x.globalCompositeOperation = 'destination-out';
+      L.patches.forEach((poly) => {
+        x.beginPath();
+        poly.forEach(([px, py], j) => {
+          const X = (px - cx) * bs, Y = (py - cy) * bs;
+          j ? x.lineTo(X, Y) : x.moveTo(X, Y);
+        });
+        x.closePath();
+        x.fill();
+      });
+      x.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  function apply(i, st, z) {
+    const L = LOOKS[i];
+    R[i] = st;
+    const left = st.x * G.W - L.nw * st.scale / 2;
+    const top = G.floor - st.rise * G.S - L.nh * st.scale;
+    L.px.left = left; L.px.top = top;
+    const tr = `translate3d(${left.toFixed(2)}px,${top.toFixed(2)}px,0) scale(${st.scale.toFixed(4)})`;
+    if (tr !== L.tr) { L.el.style.transform = tr; L.tr = tr; }
+    const op = clamp(st.op).toFixed(3);
+    if (op !== L.opS) { L.el.style.opacity = op; L.opS = op; }
+    const f = st.blur > .05 ? `blur(${(st.blur * (G.S / 592) / Math.max(st.scale, .4)).toFixed(2)}px)` : 'none';
+    if (f !== L.fS) { L.el.style.filter = f; L.fS = f; }
+    const zs = String(z);
+    if (zs !== L.zS) { L.el.style.zIndex = zs; L.zS = zs; }
+  }
+
+  /* ================= Motion A: timed advance ================= */
+  function advance(k, user) {
+    if (!ready || k <= 0) return;
+    const now = performance.now();
+    clearTimeout(snapTimer); snapPending = false; wheelDir = 0; tk = null;
+    const start = R.map((r) => ({ ...r }));
+    const oldSlots = LOOKS.map((_, i) => slotOf(i));
+    const clicked = lookAt(k);
+    front = mod(front + k, N);
+    P = target = shownP = front; V = 0; shownLock = false;
+    const ns = LOOKS.map((_, i) => slotOf(i));
+    const wrapping = oldSlots.map((s) => s < k);
+    const z = ns.map((s, i) => wrapping[i] ? 1 : 10 - s);
+    tm = { t0: now, k, start, ns, wrapping, popping: k > 1 ? clicked : -1, z };
+    mode = reduced ? 'rest' : 'timed';
+    updateLabels();
+    swapPanel();
+    if (user) announce();
+    restartAuto();
+  }
+
+  function timedFrame(now) {
+    const e = now - tm.t0;
+    if (e >= 1030) { mode = 'rest'; tm = null; restFrame(); return; }
+    const p = GLIDE(clamp((e - 33) / 780));
+    for (let i = 0; i < N; i++) {
+      const s = tm.start[i], ns = tm.ns[i], T = slotState(ns);
+      const x = lerp(s.x, T.x, p), rise = lerp(s.rise, T.rise, p);
+      let scale, op, blur = 0;
+      if (i === tm.popping) {
+        const q = 1 - (1 - clamp(e / 75)) ** 2;
+        scale = lerp(s.scale, T.scale, q);
+        op = lerp(s.op, T.op, q);
+      } else {
+        scale = lerp(s.scale, ns === 1 ? T.scale / 1.065 : T.scale, p);
+        if (ns === 1) scale *= 1 + .065 * smooth(clamp((e - 800) / 230));
+        op = lerp(s.op, T.op, p);
+      }
+      if (tm.wrapping[i]) {
+        const g = halfSine((e - 150) / 540);
+        op *= 1 - .68 * g;
+        blur = 7 * g;
+      } else if (i !== tm.popping) {
+        blur = 1.8 * halfSine((e - 280) / 340);
+      }
+      blur = Math.max(blur, (s.blur || 0) * (1 - smooth(clamp(e / 280))));
+      apply(i, { x, rise, scale, op, blur }, tm.z[i]);
+    }
+  }
+
+  function restFrame() {
+    for (let i = 0; i < N; i++) {
+      const s = slotOf(i);
+      apply(i, slotState(s), 10 - s);
+    }
+  }
+
+  /* ================= Motion B: continuous P ================= */
+  function stateAt(p, i, speed) {
+    const B = Math.floor(p + 1e-6);
+    const q = clamp(p - B);
+    const s = mod(i - B, N);
+    if (q < 1e-4) return { st: slotState(s), z: 10 - s };
+    const d = mod(s - 1, N);
+    const a = slotState(s), b = slotState(d);
+    const st = { x: lerp(a.x, b.x, q), rise: lerp(a.rise, b.rise, q), scale: lerp(a.scale, b.scale, q), op: lerp(a.op, b.op, q), blur: 0 };
+    const m = Math.sin(Math.PI * q);
+    if (s === 0) {
+      const g = Math.pow(m, .7);
+      st.op *= 1 - .68 * g;
+      st.blur = 7 * g;
+      return { st, z: 1 };
+    }
+    st.blur = 1.8 * m * clamp(Math.abs(speed) / 2);
+    return { st, z: 10 - d };
+  }
+
+  function takeover(now) {
+    if (mode === 'scroll') return;
+    let p0 = front, v0 = 0;
+    if (mode === 'timed' && tm && tm.k === 1) {
+      const e = now - tm.t0;
+      if (e < 1030) {
+        p0 = front - 1 + GLIDE(clamp((e - 33) / 780));
+        v0 = (GLIDE(clamp((e + 8 - 33) / 780)) - GLIDE(clamp((e - 8 - 33) / 780))) / 16 * 1000;
+      }
+    }
+    P = p0; V = v0; target = front; shownP = front;
+    shownLock = Math.abs(P - shownP) > .54;
+    if (!reduced) {
+      const d = [];
+      for (let i = 0; i < N; i++) {
+        const { st } = stateAt(P, i, V);
+        const r = R[i];
+        d.push({ x: r.x - st.x, rise: r.rise - st.rise, scale: r.scale - st.scale, op: r.op - st.op, blur: (r.blur || 0) - st.blur });
+      }
+      tk = { t0: now, d };
+    } else tk = null;
+    tm = null;
+    mode = 'scroll';
+  }
+
+  function scrollFrame(now, dtMs) {
+    if (!dragging) {
+      if (reduced) {
+        if (!snapPending) { P = target; V = 0; }
+      } else {
+        const dt = Math.min(dtMs, 250) / 1000;
+        const w = 8.5, o = P - target, c = V + w * o, e = Math.exp(-w * dt);
+        P = target + (o + c * dt) * e;
+        V = (V - w * c * dt) * e;
+      }
+    }
+    speedNow = V;
+
+    let f = 0;
+    if (tk) {
+      f = 1 - smooth(clamp((now - tk.t0) / 280));
+      if (f <= 0) { tk = null; f = 0; }
+    }
+    for (let i = 0; i < N; i++) {
+      const { st, z } = stateAt(P, i, speedNow);
+      if (f > 0) {
+        const d = tk.d[i];
+        st.x += d.x * f; st.rise += d.rise * f; st.scale += d.scale * f; st.op += d.op * f;
+        st.blur = Math.max(0, st.blur + d.blur * f);
+      }
+      apply(i, st, z);
+    }
+
+    // panel follows the scrub
+    if (shownLock) {
+      if (Math.abs(P - shownP) <= .54) shownLock = false;
+    } else if (Math.abs(P - shownP) > .54) {
+      shownP = Math.round(P);
+      setFront(mod(shownP, N));
+    }
+
+    if (!dragging && !snapPending && Math.abs(P - target) < .002 && Math.abs(V) < .03) {
+      P = target; V = 0; speedNow = 0;
+      shownP = target; shownLock = false;
+      if (mod(target, N) !== front) setFront(mod(target, N));
+      mode = 'rest'; wheelDir = 0; tk = null;
+      restFrame();
+      restartAuto();
+    }
+  }
+
+  function setFront(f) {
+    if (f === front) return;
+    front = f;
+    updateLabels();
+    swapPanel();
+    announce();
+  }
+
+  /* ---- wheel on the stage ---- */
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (!ready || dragging) return;
+    lastPanelTouch = -1e9;
+    let d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= 300;
+    if (!d) return;
+    takeover(performance.now());
+    const dir = Math.sign(d);
+    if (wheelDir && dir !== wheelDir) target = Math.round(P);
+    wheelDir = dir;
+    target = clamp(target + d / 300, P - 6, P + 6);
+    snapPending = true;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      target = dir > 0 ? Math.ceil(target - .08) : Math.floor(target + .08);
+      snapPending = false;
+    }, 130);
+  }, { passive: false });
+
+  /* ---- drag on the stage ---- */
+  const lookPx = () => (slotX(0) - slotX(4)) / 4 * G.W;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (!ready || !e.isPrimary || e.button !== 0) return;
+    if (e.target.closest('.tools')) return;
+    if (e.pointerType === 'touch') lastPanelTouch = -1e9;
+    pressed = true;
+    swallow = false;
+    drag = { id: e.pointerId, x0: e.clientX, active: false, samples: [] };
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.buttons === 0) { endDrag(e); return; }
+    const now = performance.now();
+    if (!drag.active) {
+      if (Math.abs(e.clientX - drag.x0) <= 6) return;
+      drag.active = true;
+      dragging = true;
+      drag.x0 = e.clientX;
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      clearTimeout(snapTimer); snapPending = false; wheelDir = 0;
+      takeover(now);
+      drag.p0 = P;
+      drag.start = Math.round(P);
+      stage.classList.add('grabbing');
+    }
+    P = drag.p0 + (e.clientX - drag.x0) / lookPx();
+    const s = drag.samples;
+    s.push({ t: now, p: P });
+    while (s.length > 2 && now - s[0].t > 100) s.shift();
+    if (s.length > 1) V = (s[s.length - 1].p - s[0].p) / Math.max(s[s.length - 1].t - s[0].t, 50) * 1000;
+  });
+
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    pressed = false;
+    if (!d.active) return;
+    dragging = false;
+    stage.classList.remove('grabbing');
+    try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+    swallow = true;
+    clearTimeout(swallowTimer);
+    swallowTimer = setTimeout(() => { swallow = false; }, 400);
+
+    const now = performance.now(), s = d.samples;
+    let v = 0;
+    if (s.length > 1 && now - s[s.length - 1].t <= 90) {
+      const a = s[0], b = s[s.length - 1];
+      v = (b.p - a.p) / Math.max(b.t - a.t, 50) * 1000;
+    }
+    const moved = P - d.p0;
+    const allow = Math.min(2, .2 + Math.abs(moved));
+    let tg = Math.round(P + clamp(v * .18, -allow, allow));
+    if (tg === d.start && Math.abs(moved) > .22 && !(v * moved < 0)) tg = d.start + Math.sign(moved);
+    target = tg;
+    const dist = tg - P;
+    V = v * dist > 0 ? Math.sign(v) * Math.min(Math.abs(v), 8.5 * Math.abs(dist)) : 0;
+    if (reduced) { P = target; V = 0; }
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('click', (e) => {
+    if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; }
+  }, true);
+
+  /* ================= Pill ================= */
+  function pillFrame(now, dtMs) {
+    let want = ready && hoverSlot !== null && !dragging && Math.abs(speedNow) <= .35;
+    let desired = hoverSlot !== null ? lookAt(hoverSlot) : pillLook;
+    if (mode === 'timed' && tm) {
+      const e = now - tm.t0;
+      if (e < 270) desired = pillLook;
+      else if (e < 540) want = false;
+    }
+    if (desired !== pillLook) {
+      if (pillOp < .05) {
+        pillLook = desired;
+        pill.textContent = LOOKS[desired].name;
+        pillW = pill.offsetWidth;
+      } else want = false;
+    }
+    if (pillLook < 0) want = false;
+    const step = dtMs / 150;
+    pillOp = want ? Math.min(1, pillOp + step) : Math.max(0, pillOp - step);
+    if (pillOp <= 0) { pill.style.opacity = '0'; return; }
+
+    const L = LOOKS[pillLook], sc = R[pillLook].scale;
+    const cx = L.px.left + L.nw * sc / 2;
+    const ph = pill.offsetHeight;
+    const bottom = L.px.top - (sc * G.S * .035 + 6);
+    const y = Math.max(4, bottom - ph);
+    const x = clamp(cx - pillW / 2, 6, Math.max(6, G.W - 6 - pillW));
+    pill.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scaleY(${(.35 + .65 * smooth(pillOp)).toFixed(3)})`;
+    pill.style.opacity = pillOp.toFixed(3);
+  }
+
+  /* ================= Autoplay ================= */
+  function restartAuto() { nextAuto = performance.now() + 2000; }
+
+  function panelFocusVisible() {
+    const a = document.activeElement;
+    if (!a || !panel.contains(a)) return false;
+    try { return a.matches(':focus-visible'); } catch (_) { return true; }
+  }
+
+  function autoFrame(now) {
+    if (!ready || reduced) return;
+    const blocked = pressed || dragging || mode === 'scroll' || overPanel || panelFocusVisible() ||
+      document.hidden || now - lastPanelTouch < 6000;
+    if (blocked) { nextAuto = now + 2000; return; }
+    if (now >= nextAuto) advance(1, false);
+  }
+
+  /* ================= Frame loop ================= */
+  let last = performance.now();
+  function renderFrame(now, dtMs) {
+    if (!ready) return;
+    if (mode === 'timed' && tm) timedFrame(now);
+    else if (mode === 'scroll') scrollFrame(now, dtMs);
+    else { speedNow = 0; restFrame(); }
+  }
+  function tick(now) {
+    const dt = Math.max(0, now - last);
+    last = now;
+    renderFrame(now, dt);
+    pillFrame(now, dt);
+    autoFrame(now);
+    if (panelTarget !== null) {
+      const k = 1 - Math.exp(-Math.min(dt, 64) / 70);
+      panelPos += (panelTarget - panelPos) * k;
+      if (Math.abs(panelTarget - panelPos) < 1) { panelPos = panelTarget; panelTarget = null; }
+      scroller.scrollTop = panelPos;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ================= Resize ================= */
+  new ResizeObserver(() => { layout(); fitPacks(); updateThumb(); }).observe(stage);
+  new ResizeObserver(() => { fitPacks(); updateThumb(); }).observe(cards);
+  new ResizeObserver(() => { fitPacks(); updateThumb(); }).observe(scroller);
+
+  /* ================= Boot ================= */
+  updateLabels();
+  renderPanel();
+  layout();
+
+  function loadSheet(attempt) {
+    const img = new Image();
+    if (attempt < 3) img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
+    img.onload = () => {
+      sheet = img;
+      ready = true;
+      LOOKS.forEach((L) => { L.bs = -1; });
+      layout();
+      document.body.classList.add('ready');
+      restartAuto();
+    };
+    img.onerror = () => { if (attempt < 3) setTimeout(() => loadSheet(attempt + 1), 700); };
+    img.src = SHEET_URL;
+  }
+  loadSheet(1);
+
+  // Text entrance
+  const entranceEls = [$('wordmark'), $('h1rise'), $('subrise'), $('h2rise'), countEl];
+  let entered = false;
+  function entrance() {
+    if (entered) return;
+    entered = true;
+    if (reduced || !document.body.animate) { document.body.classList.remove('preload'); return; }
+    const anims = entranceEls.map((el, i) => el.animate(
+      [{ transform: 'translateY(45%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+      { duration: 950, delay: i * 75, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
+    ));
+    document.body.classList.remove('preload');
+    setTimeout(() => anims.forEach((a) => { try { a.finish(); } catch (_) {} }), 2200);
+  }
+  setTimeout(() => document.body.classList.remove('preload'), 2500);
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(() => { layout(); fitPacks(); updateThumb(); entrance(); });
+})();
+</script>
+</body>
+</html>
