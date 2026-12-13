@@ -2,6 +2,8 @@
 
 A static, multi-page ecommerce site built with plain HTML, CSS and JavaScript. No build step and no framework, so it can go straight to Vercel as a static site.
 
+There are no external JavaScript libraries. Scroll animations (split headlines, image masks, drawn lines, parallax) use IntersectionObserver and CSS transitions, and nothing takes over the page scroll: vertical wheel and trackpad scrolling always move the page. The lookbook is browsed by clicking, dragging, swiping sideways or Shift + wheel.
+
 ## Run it locally
 
 Any static file server works. From this folder, use one of these:
@@ -45,11 +47,15 @@ Import the folder as a project with the framework preset **Other**. Leave the bu
 ```
 assets/css/site.css      shared design system and page styles
 assets/css/lookbook.css  the six-look lookbook
+assets/css/home.css      the Work ’26 campaign home page
 assets/js/data.js        all product, look and collection data (single source of truth)
 assets/js/site.js        header, footer, cart store, quick add, search, image crops, reveals
 assets/js/lookbook.js    the lookbook engine
+assets/js/home.js        home page motion: loader, hero depth, rail, collections
 assets/js/*.js           one script per page (shop, product, bag, checkout, ...)
 backup/lookbook-original.html  the original single-screen lookbook, untouched
+backup/v2-before-redesign/     the home page files before the Work ’26 campaign redesign
+backup/v3-before-fixes/        files before the hero headline, cursor and scrolling fixes
 ```
 
 ## What still needs a backend

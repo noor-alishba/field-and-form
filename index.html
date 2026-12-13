@@ -18,33 +18,72 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@200..800&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/lookbook.css">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-header"></div>
 <main id="main">
-<section class="hero" aria-labelledby="hero-h">
-  <div class="hero-plate" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="kicker" data-reveal>Work ’26 · Men’s canvas workwear</p>
-      <h1 id="hero-h" data-reveal>Built for the work. <em>Cut</em> for the week.</h1>
-      <p class="lede" data-reveal>Heavy duck, drill and twill made into chore jackets, double-knees and overshirts that earn their creases. Six looks, twenty pieces, one way of dressing for the job.</p>
-      <div class="hero-cta" data-reveal>
-        <a class="btn" href="shop.html">Shop the collection <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#lookbook">Explore the lookbook</a>
-      </div>
-    </div>
-    <div class="hero-figs" aria-hidden="true">
-      <div class="hero-fig f2" data-model="2" data-fit="fill" data-alt=""></div>
-      <div class="hero-fig f1" data-model="0" data-fit="fill" data-alt=""></div>
-    </div>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <p class="loader-wm"><span>F</span><span>I</span><span>E</span><span>L</span><span>D</span><span class="sp"> </span><span>&amp;</span><span class="sp"> </span><span>F</span><span>O</span><span>R</span><span>M</span></p>
+    <p class="loader-sub">Work ’26</p>
+    <div class="loader-bar"><span id="loader-bar"></span></div>
   </div>
+</div>
+
+<!-- 1 · Campaign hero -->
+<section class="hx" id="hero" aria-labelledby="hx-title">
+  <div class="hx-bg" aria-hidden="true"><div class="hx-plate"></div><div class="hx-light"></div><div class="hx-floor"></div><div class="hx-grain"></div></div>
+  <div class="hx-scene" id="hx-scene" aria-hidden="true">
+    <div class="hx-fig back"  data-look="3" data-depth=".18" style="--x:56%;--h:44%;--b:25%"><div data-model="3" data-fit="fill" data-alt="" class="hx-img"></div><span class="hx-shadow"></span></div>
+    <div class="hx-fig back"  data-look="4" data-depth=".22" style="--x:95%;--h:46%;--b:24%"><div data-model="4" data-fit="fill" data-alt="" class="hx-img"></div><span class="hx-shadow"></span></div>
+    <div class="hx-fig mid"   data-look="1" data-depth=".5"  style="--x:63%;--h:61%;--b:15%"><div data-model="1" data-fit="fill" data-alt="" class="hx-img"></div><span class="hx-shadow"></span></div>
+    <div class="hx-fig mid"   data-look="5" data-depth=".55" style="--x:88%;--h:63%;--b:14%"><div data-model="5" data-fit="fill" data-alt="" class="hx-img"></div><span class="hx-shadow"></span></div>
+    <div class="hx-fig front" data-look="0" data-depth="1"   style="--x:76%;--h:83%;--b:5%"><div data-model="0" data-fit="fill" data-alt="" class="hx-img"></div><span class="hx-shadow"></span></div>
+  </div>
+  <div class="hx-copy wrap">
+    <div class="hx-text">
+      <p class="hx-giant" id="hx-giant" aria-hidden="true"><span class="hx-w">Work</span><span class="hx-w"><em>’26</em></span></p>
+      <p class="hx-kicker hx-up">The Work ’26 Collection</p>
+      <h1 id="hx-title" class="hx-title"><span class="hx-line"><span class="hx-up">Built for the work.</span></span><span class="hx-line"><span class="hx-up"><em>Cut</em> for the week.</span></span></h1>
+      <p class="hx-lede hx-up">Heavy duck, drill and twill made into chore jackets, double-knees and overshirts that earn their creases.</p>
+      <div class="hx-cta hx-up">
+        <a class="btn btn-lg" href="shop.html">Shop the collection <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#lookbook">Explore the lookbook</a>
+      </div>
+      <ul class="hx-meta hx-up" aria-label="Collection at a glance">
+      <li><b>06</b><span>Looks</span></li>
+      <li><b>20</b><span>Pieces</span></li>
+      <li><b>05</b><span>Collections</span></li>
+    </ul>
+    </div>
+
+  </div>
+  <a class="hx-scroll" href="#intro" aria-label="Scroll to the collection introduction"><span>Scroll</span><i aria-hidden="true"></i></a>
 </section>
 
-<section class="wrap lb-intro" aria-labelledby="lbi-h">
-  <h2 id="lbi-h" data-reveal>The Work ’26 lookbook</h2>
-  <p data-reveal>Six men, six ways to wear it. Click, drag or scroll to bring a look forward; the panel lists every piece he’s wearing. After a full turn of all six looks, scrolling carries on down the page.</p>
+<!-- 2 · Work ’26 introduction -->
+<section class="intro wrap" id="intro" aria-labelledby="intro-h">
+  <div class="intro-side">
+    <p class="kicker">Work ’26</p>
+    <h2 id="intro-h" class="intro-h" data-split>The collection</h2>
+    <a class="link" href="collections.html">See all collections</a>
+  </div>
+  <p class="intro-big" id="intro-big">Twenty pieces of canvas, duck, drill and heavy jersey, cut in shapes that have worked for a century. Double layers where the ground meets the knee, loops where the hammer hangs, and pockets sized for a folding rule. Workwear for the job, and for every day after it.</p>
+  <div class="floaters" id="floaters"></div>
+</section>
+
+<!-- 3 · Six-look lookbook -->
+<section class="lbx" aria-labelledby="lbx-h">
+  <div class="wrap lbx-head">
+    <div>
+      <p class="kicker">Interactive lookbook</p>
+      <h2 id="lbx-h" class="lbx-h" data-split>Six looks, one way of dressing.</h2>
+      <p class="lbx-help">Click a look, drag or scroll to bring it forward. The panel lists every piece he’s wearing.</p>
+    </div>
+    <ol class="lbx-index" id="lbx-index" aria-label="Choose a look"></ol>
+  </div>
 </section>
 
 <section class="lookbook lb-pre" id="lookbook" aria-label="Work ’26 lookbook">
@@ -76,29 +115,93 @@
   <div class="vh" id="lb-live" aria-live="polite"></div>
 </section>
 
-<section class="wrap sec" aria-labelledby="col-h">
-  <div class="sec-head">
-    <h2 id="col-h" data-reveal>Collections</h2>
-    <p data-reveal>Five ways into the range, from the heavy canvas it’s built on to the tees you’ll wear under everything.</p>
+<!-- 4 · Featured pieces (horizontal rail) -->
+<section class="rail" id="rail" aria-labelledby="rail-h">
+  <div class="rail-pin">
+    <div class="wrap rail-head">
+      <div>
+        <p class="kicker">Featured</p>
+        <h2 id="rail-h" class="rail-h" data-split>Pieces that do the work.</h2>
+      </div>
+      <div class="rail-nav">
+        <span class="rail-count" id="rail-count" aria-hidden="true"></span>
+        <button class="rbtn" type="button" id="rail-prev" aria-label="Previous products" aria-controls="rail-track">←</button>
+        <button class="rbtn" type="button" id="rail-next" aria-label="Next products" aria-controls="rail-track">→</button>
+      </div>
+    </div>
+    <div class="rail-viewport" id="rail-viewport">
+      <ul class="rail-track" id="rail-track"></ul>
+    </div>
+    <div class="wrap rail-progress" aria-hidden="true"><span id="rail-bar"></span></div>
   </div>
-  <div class="coll-grid" id="home-collections"></div>
 </section>
 
-<section class="wrap sec" aria-labelledby="ethos-h">
-  <h2 id="ethos-h" class="statement" data-reveal>Clothes for people who <em>use</em> their clothes.</h2>
-  <div class="values" style="margin-top:48px">
-    <div data-reveal><h3>Functional by design</h3><p>Every pocket, loop and double layer is there because the work asks for it. Nothing is added for show.</p></div>
-    <div data-reveal><h3>Cloth with weight</h3><p>Cotton duck, drill, twill and heavy jersey: fabrics chosen to take wear and look better for it.</p></div>
-    <div data-reveal><h3>Shapes that last</h3><p>Chore jackets, double-knees and overalls in proportions that stay right season after season.</p></div>
+<!-- 5 · Collections showcase -->
+<section class="cs wrap" aria-labelledby="cs-h">
+  <div class="cs-head">
+    <p class="kicker">Collections</p>
+    <h2 id="cs-h" class="cs-h" data-split>Five ways into the range.</h2>
+  </div>
+  <div class="cs-grid">
+    <ol class="cs-list" id="cs-list"></ol>
+    <div class="cs-frame" id="cs-frame" aria-hidden="true" data-mask></div>
   </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="feat-h">
-  <div class="sec-head">
-    <h2 id="feat-h" data-reveal>New this season</h2>
-    <a class="link" href="shop.html?sort=newest" data-reveal>Shop all new arrivals</a>
+<!-- 6 · Editorial campaign -->
+<section class="ed" id="ed" aria-labelledby="ed-h">
+  <div class="wrap ed-copy">
+    <div>
+      <p class="kicker">Campaign · Work ’26</p>
+      <h2 id="ed-h" class="ed-h" data-split>Shot in the studio. <em>Worn</em> on the job.</h2>
+    </div>
+    <div class="ed-side">
+      <p>Six men, one warm studio floor and the clothes they work in. The Work ’26 campaign was built around the pieces, not around a set.</p>
+      <a class="btn btn-lg" href="#lookbook">Meet the six looks</a>
+    </div>
   </div>
-  <div class="grid" id="home-new"></div>
+  <div class="ed-frame" id="ed-frame">
+    <div class="ed-plate" aria-hidden="true"></div>
+    <div class="ed-line" id="ed-line" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 7 · Brand philosophy -->
+<section class="ph wrap" aria-labelledby="ph-h">
+  <div class="ph-top">
+    <p class="kicker">Philosophy</p>
+    <h2 id="ph-h" class="ph-h"><span class="ph-ln"><span>Clothes for people</span></span><span class="ph-ln"><span>who <em>use</em> their clothes.</span></span></h2>
+  </div>
+  <div class="ph-cols">
+    <div class="ph-col"><span class="ph-rule"></span><h3>Functional by design</h3><p>Every pocket, loop and double layer is there because the work asks for it. Nothing is added for show.</p></div>
+    <div class="ph-col"><span class="ph-rule"></span><h3>Cloth with weight</h3><p>Cotton duck, drill, twill and heavy jersey: fabrics chosen to take wear and look better for it.</p></div>
+    <div class="ph-col"><span class="ph-rule"></span><h3>Shapes that last</h3><p>Chore jackets, double-knees and overalls in proportions that stay right season after season.</p></div>
+  </div>
+  <div class="ph-fig" aria-hidden="true"><div data-model="2" data-fit="fill" data-alt="" class="ph-img"></div></div>
+  <a class="link ph-more" href="about.html">Read our story</a>
+</section>
+
+<!-- 8 · New arrivals -->
+<section class="na wrap" aria-labelledby="na-h">
+  <div class="sec-head">
+    <div><p class="kicker">Just in</p><h2 id="na-h" data-split>New arrivals</h2></div>
+    <a class="link" href="shop.html?sort=newest">Shop all new arrivals</a>
+  </div>
+  <div class="na-grid" id="na-grid"></div>
+</section>
+
+<!-- 9 · Shopping CTA -->
+<section class="cta" id="cta" aria-labelledby="cta-h">
+  <div class="cta-light" id="cta-light" aria-hidden="true"></div>
+  <div class="wrap cta-in">
+    <p class="kicker">Work ’26 · Available now</p>
+    <h2 id="cta-h" class="cta-h" data-split>Dressed for the<br><em>work ahead.</em></h2>
+    <div class="hx-cta">
+      <a class="btn btn-light btn-lg" href="shop.html">Shop the collection <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-outline-light btn-lg" href="collections.html">Browse collections</a>
+    </div>
+  </div>
+  <div class="cta-fig" aria-hidden="true"><div data-model="5" data-fit="fill" data-alt="" class="cta-img"></div></div>
 </section>
 </main>
 <div id="site-footer"></div>

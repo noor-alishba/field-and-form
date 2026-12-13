@@ -212,7 +212,7 @@
       '</div>' +
       '<div class="ftr-bot"><span>© ' + y + ' FIELD &amp; FORM. Preview store: orders are not fulfilled yet.</span>' +
       '<span><a href="policies.html#privacy">Privacy Policy</a> · <a href="policies.html#terms">Terms &amp; Conditions</a> · <a href="policies.html#shipping">Shipping &amp; Returns</a></span></div>' +
-      '</div></footer>';
+      '</div><div class="ftr-giant" aria-hidden="true" data-split>FIELD &amp; FORM</div></footer>';
   }
 
   /* ---------------- toast ---------------- */
@@ -395,6 +395,72 @@
     });
   }
 
+  /* ---------------- scroll animations: split text, image masks, drawn lines, parallax ----------------
+     Pure IntersectionObserver + CSS transitions; nothing here touches the page scroll. */
+  function splitWords(el) {
+    var i = 0;
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/), frag = doc.createDocumentFragment();
+          parts.forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(doc.createTextNode(' ')); return; }
+            var o = doc.createElement('span'); o.className = 'spw';
+            var inner = doc.createElement('span'); inner.textContent = t; inner.style.setProperty('--i', i++);
+            o.appendChild(inner); frag.appendChild(o);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    }
+    walk(el);
+    el.classList.add('split-ready');
+  }
+  // Masked and scaled-to-zero elements have no visible area, so each one is watched through
+  // its parent (or itself for split text) and gets its "in" class when that comes into view.
+  var watched = new Map();
+  var animIO = ('IntersectionObserver' in window && !reduced) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      (watched.get(en.target) || []).forEach(function (el) { el.classList.add('in'); });
+      watched.delete(en.target);
+      animIO.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
+  function animate(ctx) {
+    $$('[data-split]:not(.split-ready)', ctx).forEach(function (el) { if (!reduced) splitWords(el); });
+    $$('[data-split], [data-mask], [data-line]', ctx).forEach(function (el) {
+      if (el.classList.contains('in') || el._watched) return;
+      if (!animIO) { el.classList.add('in'); return; }
+      el._watched = true;
+      var sentinel = el.hasAttribute('data-split') ? el : (el.parentNode || el);
+      if (!watched.has(sentinel)) { watched.set(sentinel, []); animIO.observe(sentinel); }
+      watched.get(sentinel).push(el);
+    });
+  }
+  var parEls = [];
+  function parallax() {
+    if (reduced) return;
+    parEls = $$('[data-parallax]');
+    if (!parEls.length) return;
+    var ticking = false;
+    function run() {
+      ticking = false;
+      var vh = window.innerHeight;
+      parEls.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > vh + 50) return;
+        var f = parseFloat(el.getAttribute('data-parallax')) || .08;
+        el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * -f).toFixed(1) + 'px,0)';
+      });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    run();
+  }
+
   /* ---------------- meta ---------------- */
   function setMeta(title, desc) {
     doc.title = title;
@@ -425,7 +491,7 @@
     colourName: colourName, sizesOf: sizesOf, shotHTML: shotHTML, modelHTML: modelHTML, regionRatio: regionRatio,
     cart: cart, toast: toast, addedToast: addedToast, quickAdd: quickAdd, matchProducts: matchProducts,
     optionsHTML: optionsHTML, wireOptions: wireOptions, requireSize: requireSize,
-    cardHTML: cardHTML, reveal: reveal, hydrate: hydrate, setMeta: setMeta, icon: ICON, reduced: reduced,
+    cardHTML: cardHTML, reveal: reveal, hydrate: hydrate, animate: animate, setMeta: setMeta, icon: ICON, reduced: reduced,
     store: { get: safeGet, set: safeSet }
   };
 
@@ -445,6 +511,9 @@
   renderHeader();
   renderFooter();
   hydrate(doc);
-  doc.addEventListener('DOMContentLoaded', function () { reveal(doc); });
+  $$('.ftr-top > div').forEach(function (d) { d.setAttribute('data-reveal', ''); });
+  animate(doc);
+  parallax();
+  doc.addEventListener('DOMContentLoaded', function () { reveal(doc); animate(doc); });
   if (doc.readyState !== 'loading') reveal(doc);
 })();

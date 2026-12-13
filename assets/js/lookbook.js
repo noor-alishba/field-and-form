@@ -53,7 +53,7 @@
   var sheet = null, ready = false;
   var front = 0, mode = 'rest', tm = null, tk = null;
   var P = 0, V = 0, target = 0, shownP = 0, shownLock = false;
-  var wheelDir = 0, snapTimer = 0, snapPending = false, engageP = null, engageDir = 0;
+  var wheelDir = 0, snapTimer = 0, snapPending = false;
   var pressed = false, dragging = false, drag = null, swallow = false, swallowTimer = 0;
   var speedNow = 0;
   var hoverSlot = null, pillLook = -1, pillOp = 0, pillW = 0;
@@ -95,7 +95,9 @@
     slotBtns.push(b);
   })(s0);
 
+  var subs = [];
   function updateLabels() {
+    subs.forEach(function (fn) { try { fn(front); } catch (e) {} });
     slotBtns.forEach(function (b, s) {
       var name = LOOKS[lookAt(s)].name;
       b.setAttribute('aria-label', s === 0 ? name + ', current look' : 'Show the ' + name + ' look');
@@ -176,18 +178,7 @@
   sb.addEventListener('pointerup', endT);
   sb.addEventListener('pointercancel', endT);
 
-  /* smooth panel wheel; at either end the wheel passes on to the page */
-  panel.addEventListener('wheel', function (e) {
-    if (e.ctrlKey || reduced) return;
-    var d = e.deltaY;
-    if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= scroller.clientHeight;
-    var max = scroller.scrollHeight - scroller.clientHeight;
-    var pos = panelTarget === null ? scroller.scrollTop : panelTarget;
-    if ((d < 0 && pos <= 0) || (d > 0 && pos >= max - 1) || max <= 0) return;
-    e.preventDefault();
-    if (panelTarget === null) { panelTarget = scroller.scrollTop; panelPos = scroller.scrollTop; }
-    panelTarget = clamp(panelTarget + d, 0, Math.max(0, max));
-  }, { passive: false });
+  /* The panel scrolls natively; at its ends the wheel carries on to the page. */
   scroller.addEventListener('keydown', function () { panelTarget = null; });
   scroller.addEventListener('scroll', function () { updateThumb(); restartAuto(); }, { passive: true });
   panel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') overPanel = true; });
@@ -300,7 +291,7 @@
   function advance(k, user) {
     if (!ready || k <= 0) return;
     var now = performance.now();
-    clearTimeout(snapTimer); snapPending = false; wheelDir = 0; tk = null; engageP = null;
+    clearTimeout(snapTimer); snapPending = false; wheelDir = 0; tk = null;
     var start = R.map(function (r) { return Object.assign({}, r); });
     var oldSlots = LOOKS.map(function (_, i) { return slotOf(i); });
     var clicked = lookAt(k);
@@ -429,44 +420,19 @@
   }
 
   /* ---------- wheel ----------
-     The wheel browses looks only while the lookbook fills the screen. If it is mostly in view,
-     the first wheel tick lines it up under the header. After a full turn of all six looks in one
-     direction the wheel is handed back to the page until the lookbook has been scrolled away. */
-  var armed = true;
-  function hh() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 64; }
-  function viewRatio() {
-    var r = section.getBoundingClientRect(), top = Math.max(r.top, hh()), bot = Math.min(r.bottom, window.innerHeight);
-    return Math.max(0, bot - top) / Math.max(1, r.height);
-  }
-  function aligned() {
-    var r = section.getBoundingClientRect();
-    return Math.abs(r.top - hh()) <= 10 && r.bottom <= window.innerHeight + 10;
-  }
-  window.addEventListener('scroll', function () { if (!armed && viewRatio() < .6) armed = true; }, { passive: true });
+     Vertical wheel and trackpad scrolling always belong to the page and are never intercepted.
+     Only a clearly sideways gesture (trackpad swipe, or Shift + wheel) browses the looks. */
   stage.addEventListener('wheel', function (e) {
-    if (e.ctrlKey || !ready) return;
-    if (!armed) return;
-    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.ctrlKey || !ready || dragging) return;
+    var dx = e.deltaX, dy = e.deltaY;
+    if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+    if (Math.abs(dx) <= Math.abs(dy) * 1.2 || Math.abs(dx) < 2) return; // vertical: let the page scroll
+    var d = dx;
     if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= 300;
-    if (!d) return;
-    if (!aligned()) {
-      engageP = null;
-      var r = section.getBoundingClientRect();
-      if (viewRatio() >= .8 && r.height <= window.innerHeight - hh() + 10) {
-        e.preventDefault();
-        window.scrollBy({ top: r.top - hh(), behavior: reduced ? 'auto' : 'smooth' });
-      }
-      return;
-    }
-    var dir = Math.sign(d);
-    if (engageP !== null && dir === engageDir && Math.abs(target - engageP) >= N && !snapPending) {
-      engageP = null; armed = false; return;
-    }
-    e.preventDefault();
-    if (dragging) return;
+    e.preventDefault(); // stops the browser treating a sideways swipe as "back"
     lastPanelTouch = -1e9;
     takeover(performance.now());
-    if (engageP === null || dir !== engageDir) { engageP = Math.round(P); engageDir = dir; }
+    var dir = Math.sign(d);
     if (wheelDir && dir !== wheelDir) target = Math.round(P);
     wheelDir = dir;
     target = clamp(target + d / 300, P - 6, P + 6);
@@ -474,7 +440,6 @@
     clearTimeout(snapTimer);
     snapTimer = setTimeout(function () {
       target = dir > 0 ? Math.ceil(target - .08) : Math.floor(target + .08);
-      if (Math.abs(target - engageP) > N) target = engageP + dir * N;
       snapPending = false;
     }, 130);
   }, { passive: false });
@@ -638,6 +603,13 @@
       if (inView) restartAuto();
     }, { threshold: [0, .5, 1] }).observe(section);
   } else { inView = true; entrance(); }
+
+  /* Small public API used by the look index on the home page. */
+  window.FFLookbook = {
+    go: function (i) { var k = mod(i - front, N); if (k) advance(k, true); },
+    onChange: function (fn) { subs.push(fn); fn(front); },
+    current: function () { return front; }
+  };
 
   /* ---------- boot ---------- */
   updateLabels();
